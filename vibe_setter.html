@@ -1,0 +1,570 @@
+<html>
+    <head>
+        <title>
+            Vibe Set
+        </title>
+        <meta charset="UTF-8">
+	    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+
+                /* ===== STANDARD ===== */
+        body.standard.dawn      { --bg: #f9d9c9; --main: #f4a988; --accent: #b85c8a; --text: #3a1f2b; }
+        body.standard.morning   { --bg: #fff6dc; --main: #f6c85f; --accent: #e0582f; --text: #3a2a00; }
+        body.standard.afternoon { --bg: #e8f6e8; --main: #8fd18f; --accent: #2f8f4f; --text: #10301a; }
+        body.standard.golden    { --bg: #ffe0b0; --main: #f39c4a; --accent: #b8402a; --text: #3a1800; }
+        body.standard.dusk      { --bg: #3a1f3d; --main: #7a3b6e; --accent: #f39c4a; --text: #fbe7f0; }
+        body.standard.night     { --bg: #0b1533; --main: #2a4a9b; --accent: #5aa7f5; --text: #e6ecff; }
+
+        /* ===== PURPLE & GREEN ===== */
+        body.purplegreen.dawn      { --bg: #efe3f5; --main: #c9a7e0; --accent: #6fbf8f; --text: #2d1a3d; }
+        body.purplegreen.morning   { --bg: #eaf7ee; --main: #9fdcb4; --accent: #8a5cc2; --text: #1d3326; }
+        body.purplegreen.afternoon { --bg: #e3f5e0; --main: #6cc28a; --accent: #5b2e91; --text: #12301d; }
+        body.purplegreen.golden    { --bg: #f1e2f7; --main: #b07fd6; --accent: #3f9e6a; --text: #2a1240; }
+        body.purplegreen.dusk      { --bg: #2a1840; --main: #5b3a8a; --accent: #7fd6a2; --text: #efe6fa; }
+        body.purplegreen.night     { --bg: #120b24; --main: #3a2466; --accent: #4fbf87; --text: #e4dcf5; }
+
+        /* ===== YELLOW, ORANGE & BLUE ===== */
+        body.sunny.dawn      { --bg: #fdecd2; --main: #f7b267; --accent: #4a7fc1; --text: #2b1e0e; }
+        body.sunny.morning   { --bg: #fff7d1; --main: #ffd23f; --accent: #3a86ff; --text: #2b2200; }
+        body.sunny.afternoon { --bg: #e6f1ff; --main: #f9a03f; --accent: #1d5fbf; --text: #0e1f38; }
+        body.sunny.golden    { --bg: #ffe3c2; --main: #f77f00; --accent: #1e4d8c; --text: #2b1300; }
+        body.sunny.dusk      { --bg: #1c2a4a; --main: #d6612a; --accent: #ffd23f; --text: #fff1dc; }
+        body.sunny.night     { --bg: #08132b; --main: #1d3c78; --accent: #f9a03f; --text: #e2ebff; }
+
+        /* ===== PASTEL ===== */
+        body.pastel.dawn      { --bg: #fde8ef; --main: #f7c5d6; --accent: #b8d8f2; --text: #4a3640; }
+        body.pastel.morning   { --bg: #fffbe6; --main: #ffe8a3; --accent: #f5b7a5; --text: #4a4130; }
+        body.pastel.afternoon { --bg: #eefaf2; --main: #bfe8cf; --accent: #a9c8f0; --text: #2f4038; }
+        body.pastel.golden    { --bg: #fff0e2; --main: #ffcfa8; --accent: #f2a5b8; --text: #4a3428; }
+        body.pastel.dusk      { --bg: #ece6fa; --main: #cdbff0; --accent: #f7c5d6; --text: #3a3350; }
+        body.pastel.night     { --bg: #dfe3f3; --main: #aeb8e0; --accent: #d3c4f0; --text: #262c48; }
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            transition: background-color 3s, color 3s;
+        }
+
+        .menu {
+            background-color: var(--main);   
+            transition: background-color 3s;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 75px;
+            z-index: 10px;
+        }
+       .controls {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            height: 100%;
+            padding: 0 20px;
+        }
+        .controls button {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            border: none;
+            background-color: var(--accent);
+            color: var(--bg);
+            font-size: 20px;
+            cursor: pointer;
+            box-shadow: 0 3px 8px rgba(0, 0, 0, 0.25);
+            transition: transform 0.15s, background-color 3s;
+        }
+        .controls button:hover {
+            transform: scale(1.12);
+        }
+        .controls button:active {
+            transform: scale(0.95);
+        }
+        #play {
+            width: 62px;
+            height: 62px;
+            font-size: 26px;
+        }
+        #settings-btn {
+            margin-left: auto;
+        }
+        .settings {
+            position: fixed;
+            top: 85px;
+            right: 20px;
+            z-index: 20;
+            width: 240px;
+            padding: 20px;
+            border-radius: 12px;
+            background-color: var(--bg);
+            color: var(--text);
+            border: 2px solid var(--main);
+            display: none;
+        }
+        .settings.open {
+            display: block;
+        }
+        .settings select {
+            width: 100%;
+            margin-top: 8px;
+            padding: 6px;
+        }
+        .settings input {
+            width: 100%;
+            box-sizing: border-box;
+            margin-top: 8px;
+            padding: 6px;
+        }
+        #add-reminder {
+            margin-top: 8px;
+        }
+        #reminder-list {
+            padding-left: 0;
+            list-style: none;
+        }
+        #reminder-list li {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 6px;
+        }
+
+
+        .player {
+            display: flex;
+            margin-top: 10vh;
+            align-items: center; 
+            justify-content: center;
+            min-height: 75vh;
+        }
+        .record {
+            width: 600px;
+            flex-shrink: 0;
+            margin-right: -220px;
+            position: relative;
+            z-index: 2;
+            aspect-ratio: 1;
+            border-radius: 50%; 
+            background: repeating-radial-gradient(circle, #222 0 2px, #333 2px 4px);
+            display: grid;
+            place-items: center;
+            animation: spin 8s linear infinite;
+        }
+        .record.paused {
+            animation-play-state: paused;
+        }
+        .record::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            border-radius: 50%;
+            background: conic-gradient(
+                transparent 0deg,
+                rgba(255, 255, 255, 0.15) 25deg,
+                transparent 50deg,
+                transparent 180deg,
+                rgba(255, 255, 255, 0.15) 205deg,
+                transparent 230deg
+            );
+            pointer-events: none;
+        }
+
+        .label {
+            width: 35%;
+            aspect-ratio: 1;
+            border-radius: 50%;
+            background: var(--accent);
+            color: var(--bg);
+            transition: background 3s, color 3s;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-evenly;
+            text-align: center;
+            font-family: sans-serif;
+        }
+        .label-title {
+            font-size: 18px;
+            font-weight: bold;
+            letter-spacing: 2px;
+            max-width: 80%;
+        }
+        .label-side {
+            font-size: 12px;
+            letter-spacing: 3px;
+        }
+        .label-hole {
+            width: 14px;
+            aspect-ratio: 1;
+            border-radius: 50%;
+            background: var(--bg);
+        }
+
+        .case{
+            background-color:var(--main);
+            transition: background-color 3s;
+            width:600px;
+            height:600px;
+            border-radius: 2%;
+            display: flex;
+            flex-direction: column;
+            text-align: right;
+            padding: 50px 50px 10px 50px;
+            z-index: 1;
+            gap:10px;
+        }
+        @keyframes spin {
+        from { transform: rotate(0deg); }
+        to   { transform: rotate(360deg); }
+        }
+
+
+
+        .message {
+            font-size: 50px;
+            text-align: center;
+            padding: 20px;
+            transform: translateX(-100%);
+            opacity: 0;
+            transition: transform 1.5s ease, opacity 1.5s ease;
+        }
+        .message.show {
+            transform: translateX(0);
+            opacity: 1;
+        }
+    </style>
+
+    </head>
+    <body>
+        <div class="menu">
+            <div class="controls">
+                <button id="prev">⏮</button>
+                <button id="play">▶</button>
+                <button id="next">⏭</button>
+                <button id="settings-btn">⚙</button>
+            </div>
+        </div>
+
+        <div class="settings" id="settings">
+            <h3>Settings</h3>
+            <label for="palette">Color palette</label>
+            <select id="palette">
+                <option value="standard">Standard</option>
+                <option value="purplegreen">Purple &amp; Green</option>
+                <option value="sunny">Yellow, Orange &amp;; Blue</option>
+                <option value="pastel">Pastel</option>
+            </select>
+            <hr>
+            <h4>My reminders</h4>
+            <input type="time" id="reminder-time">
+            <input type="text" id="reminder-text" placeholder="e.g. take your medicine">
+            <button id="add-reminder">Add</button>
+            <ul id="reminder-list"></ul>
+        </div>
+        <main class="player">
+         <div class="record paused" id="record">
+        <div class="label">
+        <span class="label-title" id="label-title">VIBE SETTER</span>
+        <span class="label-hole"></span>
+        <span class="label-side">SIDE A</span>
+    </div>
+</div>
+        </div>
+
+        <section class="case">
+            <h1 id="city">New York</h1>
+            <p id="time">12:00 AM</p>
+            <p id="temp">--C --F</p>
+            <p id="wind">Wind: --</p>
+            <p id="humidity">Humidity: --</p>
+            <p id="sunrise">Sunrise: --</p>
+            <p id="sunset">Sunset: --</p>
+            <p id="track">Now playing: "melody on the beat"</p>
+            </section>
+        </main>
+
+        <div class="message" id="message"></div>
+
+        <audio id="audio"></audio>
+        <script src="playlist.js">
+            showMessage("HELLO, WELCOME TO VIBE SETTER");
+        </script>
+        
+        <script>    
+        const LAT = 40.71;
+        const LON = -74.01;
+        const MINUTE = 60 * 1000;
+
+        let sunriseTime = null;
+        let sunsetTime = null;
+        let lastMessage = "";
+        let testTime = null;
+        let palette = localStorage.getItem("palette") || "standard";
+            
+        const messageQueue = [];
+            let messageShowing = false;
+            let coldMessageShown = false;
+            let skipTimes = [];
+            let reminders = JSON.parse(localStorage.getItem("reminders")) || [];
+            let lastCheckedMinute = "";
+
+        
+        const paletteMenu = document.getElementById("palette");
+        paletteMenu.value = palette;
+        paletteMenu.addEventListener("change", function () {
+            palette = paletteMenu.value;
+            localStorage.setItem("palette", palette);
+            tick();
+        });
+        document.getElementById("settings-btn").addEventListener("click", function () {
+            document.getElementById("settings").classList.toggle("open");
+        });
+
+
+
+        function tick() {
+            const now = testTime || new Date();
+            document.getElementById("time").textContent =
+                now.toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" });
+            updateTheme(now);
+            checkMessages(now);
+        }
+        tick();
+        setInterval(tick, 1000);
+
+
+
+
+        async function loadWeather() {
+            const url = "https://api.open-meteo.com/v1/forecast" +
+                "?latitude=" + LAT + "&longitude=" + LON +
+                "&current=temperature_2m,relative_humidity_2m,wind_speed_10m" +
+                "&daily=sunrise,sunset" +
+                "&wind_speed_unit=mph&timezone=auto";
+
+            const response = await fetch(url);
+            const data = await response.json();
+            const c = data.current.temperature_2m;
+            const f = c * 9 / 5 + 32;
+
+            if (c < 10 && !coldMessageShown) {
+                coldMessageShown = true;
+                showMessage("IT'S CHILLY OUT... GRAB A CUP OF HOT CHOCOLATE AND RELAX");
+            }
+
+            document.getElementById("temp").textContent =
+                Math.round(c) + "°C, " + Math.round(f) + "°F";
+            document.getElementById("wind").textContent =
+                "Wind: " + Math.round(data.current.wind_speed_10m) + " mph";
+            document.getElementById("humidity").textContent =
+                "Humidity: " + data.current.relative_humidity_2m + "%";
+
+            sunriseTime = new Date(data.daily.sunrise[0]);
+            sunsetTime  = new Date(data.daily.sunset[0]);
+
+            const timeFormat = { hour: "numeric", minute: "2-digit" };
+            document.getElementById("sunrise").textContent =
+                "Sunrise: " + sunriseTime.toLocaleTimeString("en-US", timeFormat);
+            document.getElementById("sunset").textContent =
+                "Sunset: " + sunsetTime.toLocaleTimeString("en-US", timeFormat);
+            tick();
+        }
+
+        loadWeather();
+        setInterval(loadWeather, 15 * MINUTE);
+
+
+
+
+        function getPhase(now) {
+            if (!sunriseTime) {
+                const h = now.getHours();
+                return (h >= 7 && h < 17) ? "afternoon" : "night";
+            }
+
+            const t    = now.getTime();
+            const rise = sunriseTime.getTime();
+            const set  = sunsetTime.getTime();
+            const noon = (rise + set) / 2;
+
+            if (t < rise - 30 * MINUTE) return "night";
+            if (t < rise + 30 * MINUTE) return "dawn";
+            if (t < noon)               return "morning";
+            if (t < set - 60 * MINUTE)  return "afternoon";
+            if (t < set)                return "golden";
+            if (t < set + 45 * MINUTE)  return "dusk";
+            return "night";
+        }
+        function updateTheme(now) {
+            document.body.className = palette + " " + getPhase(now);
+        }
+
+
+       
+
+
+        
+        function showMessage(text) {
+            messageQueue.push(text);
+            if (!messageShowing) {
+                showNextMessage();
+            }
+        }
+        function showNextMessage() {
+            if (messageQueue.length === 0) {
+                messageShowing = false;
+                return;
+            }
+            messageShowing = true;
+            const text = messageQueue.shift();
+            const box = document.getElementById("message");
+            box.textContent = text;
+
+            setTimeout(() => box.classList.add("show"), 300);
+            setTimeout(() => {
+                box.classList.remove("show");
+                setTimeout(showNextMessage, 1800);
+            }, 8300);
+        }
+        function checkMessages(now) {
+            if (sunsetTime) {
+                const minutesLeft = Math.ceil((sunsetTime - now) / MINUTE);
+                if ([30, 10, 5, 1].includes(minutesLeft)) {
+                    const word = minutesLeft === 1 ? "MINUTE" : "MINUTES";
+                    sendOnce(minutesLeft + " " + word + " UNTIL SUNSET");
+                }
+            }
+            if (now.getHours() === 23 && now.getMinutes() === 0) {
+                sendOnce("IT'S TIME TO SLEEP");
+            }
+        }
+        function sendOnce(text) {
+            if (text !== lastMessage) {
+                lastMessage = text;
+                showMessage(text);
+            }
+        }
+
+
+                    
+            let trackIndex = 0;
+
+            const audio   = document.getElementById("audio");
+            const record  = document.getElementById("record");
+            const playBtn = document.getElementById("play");
+
+            function loadTrack(i) {
+                trackIndex = i;
+                audio.src = playlist[i].file;
+                document.getElementById("track").textContent =
+                    "Now playing: " + playlist[i].title + " — " + playlist[i].artist;
+            }
+
+            playBtn.addEventListener("click", function () {
+                if (audio.paused) {
+                    audio.play();
+                } else {
+                    audio.pause();
+                }
+            });
+
+            document.getElementById("next").addEventListener("click", function () {
+                loadTrack((trackIndex + 1) % playlist.length);
+                audio.play();
+            });
+
+            document.getElementById("prev").addEventListener("click", function () {
+                loadTrack((trackIndex - 1 + playlist.length) % playlist.length);
+                audio.play();
+            });
+
+            audio.addEventListener("ended", function () {
+                loadTrack((trackIndex + 1) % playlist.length);
+                audio.play();
+            });
+
+            audio.addEventListener("play", function () {
+                record.classList.remove("paused");
+                playBtn.textContent = "⏸";
+            });
+
+            audio.addEventListener("pause", function () {
+                record.classList.add("paused");
+                playBtn.textContent = "▶";
+            });
+
+            loadTrack(0);
+
+            audio.addEventListener("error", function () {
+                console.log("Couldn't load: " + playlist[trackIndex].file);
+                loadTrack((trackIndex + 1) % playlist.length);
+                audio.play();
+            });
+            function recordSkip() {
+                const now = Date.now();
+                skipTimes.push(now);
+
+                skipTimes = skipTimes.filter(t => now - t < 10000);
+
+                if (skipTimes.length >= 3) {
+                    skipTimes = [];
+                    showMessage("DON'T LIKE THE MUSIC? HMPH");
+                }
+            }
+
+
+
+            function saveReminders() {
+                localStorage.setItem("reminders", JSON.stringify(reminders));
+            }
+            function to12Hour(hhmm) {
+                return new Date("2000-01-01T" + hhmm)
+                    .toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" });
+            }
+            function showReminders() {
+                const list = document.getElementById("reminder-list");
+                list.innerHTML = "";
+
+                reminders.forEach(function (r, i) {
+                    const item = document.createElement("li");
+                    item.textContent = to12Hour(r.time) + " — " + r.text;
+
+                    const del = document.createElement("button");
+                    del.textContent = "✕";
+                    del.addEventListener("click", function () {
+                        reminders.splice(i, 1);
+                        saveReminders();
+                        showReminders();
+                    });
+                    item.appendChild(del);
+                    list.appendChild(item);
+                });
+            }
+            document.getElementById("add-reminder").addEventListener("click", function () {
+                const time = document.getElementById("reminder-time").value;
+                const text = document.getElementById("reminder-text").value.trim();
+                if (!time || !text) return;
+
+                reminders.push({ time: time, text: text });
+                saveReminders();
+                showReminders();
+
+                document.getElementById("reminder-text").value = "";
+            });
+
+            function checkReminders(now) {
+                const hhmm = String(now.getHours()).padStart(2, "0") + ":" +
+                            String(now.getMinutes()).padStart(2, "0");
+
+                if (hhmm === lastCheckedMinute) return;
+                lastCheckedMinute = hhmm;
+
+                reminders.forEach(function (r) {
+                    if (r.time === hhmm) {
+                        showMessage(r.text.toUpperCase());
+                    }
+                });
+            }
+            showReminders();
+</script>
+</body>
+    </body>
+</html>
